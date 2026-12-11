@@ -1,0 +1,23 @@
+VASL INSTAGRAM PAGE UPDATE
+
+- Added "Our Insta" to the main navigation.
+- Added /instagram page with Instagram's official profile embed for:
+  https://www.instagram.com/vasldesignerlounge/
+- Added direct Instagram profile link as a fallback.
+- Added a matching footer link and saved the Instagram URL in db.json.
+- Added responsive styling for desktop and mobile.
+
+IMPORTANT:
+Instagram controls the profile embed and what it displays. The account must be public
+and allow embeds. A fully auto-updating custom thumbnail grid is not provided by the
+simple official profile embed; that requires an Instagram professional-account/API
+connection or a feed widget service. If Instagram does not render the embed, the
+Open Instagram link remains available.
+
+Run locally:
+1. npm install
+2. npm run dev
+3. In another terminal: npm run server
+4. Open /instagram or click "Our Insta" in the navbar.
+
+Build check was not completed in this environment because npm install timed out.

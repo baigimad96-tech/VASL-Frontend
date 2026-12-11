@@ -1,0 +1,289 @@
+{
+  "business": {
+    "name": "VASL Designer Lounge",
+    "tagline": "Premium men's ethnic and western occasion wear",
+    "type": "Men's Designer Boutique",
+    "phone": "+91 80851 03128",
+    "whatsapp": "918085103128",
+    "email": "",
+    "address": "Moti Masjid Chowk, Bhopal, Madhya Pradesh",
+    "altAddress": "Trilanga, Bhopal, Madhya Pradesh",
+    "landmark": "About 0.8 km from Bhopal Railway Station",
+    "openingHours": "Open daily · till 9:30 PM",
+    "latitude": 23.2556754,
+    "longitude": 77.4010995,
+    "mapsUrl": "https://share.google/IeDCSWaLa4T9Slfan",
+    "rating": 4.9,
+    "reviewCount": 36,
+    "instagram": "https://www.instagram.com/vasldesignerlounge/",
+    "facebook": "https://www.facebook.com/p/VASL-Designer-Lounge-100083498259214/",
+    "branches": [
+      {
+        "id": "moti-masjid",
+        "name": "Moti Masjid Branch",
+        "address": "Moti Masjid Chowk, Bhopal, Madhya Pradesh",
+        "mapsUrl": "https://share.google/IeDCSWaLa4T9Slfan"
+      },
+      {
+        "id": "trilanga",
+        "name": "Trilanga Branch",
+        "address": "Trilanga, Bhopal, Madhya Pradesh",
+        "mapsUrl": "https://share.google/f87Cg4S40WC0LYguz"
+      }
+    ]
+  },
+  "slides": [
+    {
+      "id": "slide-1",
+      "image": "/images/vasl/slides/slide-1.jpg",
+      "alt": "A black handwork tuxedo",
+      "eyebrow": "VASL DESIGNER LOUNGE · BHOPAL",
+      "titleLine1": "Make every",
+      "titleLine2": "entrance count.",
+      "copy": "Distinctive men's occasion wear, tailored details and refined designer finishes.",
+      "ctaLabel": "Explore the collection",
+      "ctaTo": "/outlets"
+    },
+    {
+      "id": "slide-2",
+      "image": "/images/vasl/slides/slide-2.jpg",
+      "alt": "A luxury men's tuxedo",
+      "eyebrow": "TUXEDOS · HANDWORK · SEQUIN LAPELS",
+      "titleLine1": "The art of",
+      "titleLine2": "formal dressing.",
+      "copy": "Hand-finished tuxedos and statement jackets for weddings and special evenings.",
+      "ctaLabel": "View tuxedo styles",
+      "ctaTo": "/outlets"
+    },
+    {
+      "id": "slide-3",
+      "image": "/images/vasl/slides/slide-3.jpg",
+      "alt": "An ivory embroidered wedding sherwani",
+      "eyebrow": "SHERWANIS · WEDDING COLLECTION",
+      "titleLine1": "A royal look,",
+      "titleLine2": "made memorable.",
+      "copy": "Embroidered sherwanis and coordinated stole sets for the groom and celebrations.",
+      "ctaLabel": "Explore wedding wear",
+      "ctaTo": "/outlets"
+    },
+    {
+      "id": "slide-4",
+      "image": "/images/vasl/slides/slide-4.jpg",
+      "alt": "An embroidered black bandhgala",
+      "eyebrow": "JODHPURI · BANDHGALA · DESIGNER JACKETS",
+      "titleLine1": "Classic craft.",
+      "titleLine2": "Modern presence.",
+      "copy": "Structured bandhgalas, bespoke jackets and hand-picked detailing.",
+      "ctaLabel": "Discover designer jackets",
+      "ctaTo": "/outlets"
+    },
+    {
+      "id": "slide-5",
+      "image": "/images/vasl/slides/slide-5.jpg",
+      "alt": "A men's embroidered kurta jacket set",
+      "eyebrow": "KURTA JACKET SETS · INDO-WESTERN",
+      "titleLine1": "Tradition with",
+      "titleLine2": "a refined edge.",
+      "copy": "Coordinated kurta and jacket sets for festive gatherings and special occasions.",
+      "ctaLabel": "Visit the lounge",
+      "ctaTo": "/address"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-tuxedos",
+      "name": "Tuxedos",
+      "image": "/images/vasl/categories/tuxedos.jpg",
+      "blurb": "Handwork tuxedos, sequin lapels and refined formal details."
+    },
+    {
+      "id": "cat-suits",
+      "name": "Suits",
+      "image": "/images/vasl/categories/suits.jpg",
+      "blurb": "Tailored two-piece and three-piece suits for formal occasions."
+    },
+    {
+      "id": "cat-jodhpuri",
+      "name": "Jodhpuri & Bandhgala",
+      "image": "/images/vasl/categories/jodhpuri-bandhgala.jpg",
+      "blurb": "Structured Jodhpuri cuts, classic bandhgalas and hunting bandhgala styles."
+    },
+    {
+      "id": "cat-sherwanis",
+      "name": "Sherwanis",
+      "image": "/images/vasl/categories/sherwanis.jpg",
+      "blurb": "Embroidered wedding sherwanis with coordinated velvet stoles."
+    },
+    {
+      "id": "cat-designer-jackets",
+      "name": "Designer Jackets",
+      "image": "/images/vasl/categories/designer-jackets.jpg",
+      "blurb": "Bespoke jackets and handwork jacket sets with detailed finishing."
+    },
+    {
+      "id": "cat-kurta-sets",
+      "name": "Kurta Jacket Sets",
+      "image": "/images/vasl/categories/kurta-jacket-sets.jpg",
+      "blurb": "Men's embroidered kurta sets paired with front-open or sleeveless jackets."
+    },
+    {
+      "id": "cat-accessories",
+      "name": "Accessories",
+      "image": "/images/vasl/categories/accessories.jpg",
+      "blurb": "Finishing touches such as bow ties and pocket squares."
+    }
+  ],
+  "products": [
+    {
+      "id": "jacket-001",
+      "name": "Bespoke Designer Jacket",
+      "category": "Designer Jackets",
+      "description": "A custom-tailored men's jacket with a clean silhouette and considered finishing.",
+      "imageUrl": "/images/vasl/products/vasl-look-15.jpg"
+    },
+    {
+      "id": "jacket-002",
+      "name": "Handwork Jacket Set",
+      "category": "Designer Jackets",
+      "description": "A coordinated jacket set featuring detailed handwork for special occasions.",
+      "imageUrl": "/images/vasl/products/vasl-look-16.jpg"
+    },
+    {
+      "id": "jacket-003",
+      "name": "Embroidered Statement Jacket",
+      "category": "Designer Jackets",
+      "description": "A structured designer jacket with focused embroidery detailing.",
+      "imageUrl": "/images/vasl/products/vasl-look-07.jpg"
+    },
+    {
+      "id": "tuxedo-001",
+      "name": "Handwork Tuxedo",
+      "category": "Tuxedos",
+      "description": "A formal men's tuxedo finished with intricate handwork for wedding and evening events.",
+      "imageUrl": "/images/vasl/products/vasl-look-01.jpg"
+    },
+    {
+      "id": "tuxedo-002",
+      "name": "Sequin Lapel Tuxedo",
+      "category": "Tuxedos",
+      "description": "A classic tuxedo elevated with a detailed sequin lapel.",
+      "imageUrl": "/images/vasl/products/vasl-look-02.jpg"
+    },
+    {
+      "id": "tuxedo-003",
+      "name": "Three-Piece Tuxedo Set",
+      "category": "Tuxedos",
+      "description": "A coordinated tuxedo look with jacket, waistcoat and trousers.",
+      "imageUrl": "/images/vasl/products/vasl-look-03.jpg"
+    },
+    {
+      "id": "suit-001",
+      "name": "Classic Two-Piece Suit",
+      "category": "Suits",
+      "description": "A sharply tailored two-piece suit for formal occasions.",
+      "imageUrl": "/images/vasl/products/vasl-look-04.jpg"
+    },
+    {
+      "id": "suit-002",
+      "name": "Double-Breasted Suit",
+      "category": "Suits",
+      "description": "A timeless double-breasted design with a structured fit.",
+      "imageUrl": "/images/vasl/products/vasl-look-06.jpg"
+    },
+    {
+      "id": "suit-003",
+      "name": "Three-Piece Occasion Suit",
+      "category": "Suits",
+      "description": "A coordinated jacket, waistcoat and trouser set for celebrations.",
+      "imageUrl": "/images/vasl/products/vasl-look-05.jpg"
+    },
+    {
+      "id": "bandhgala-001",
+      "name": "Classic Jodhpuri Bandhgala",
+      "category": "Jodhpuri & Bandhgala",
+      "description": "A structured Jodhpuri silhouette with a refined formal finish.",
+      "imageUrl": "/images/vasl/products/vasl-look-07.jpg"
+    },
+    {
+      "id": "bandhgala-002",
+      "name": "Hand-Picked Stitch Bandhgala",
+      "category": "Jodhpuri & Bandhgala",
+      "description": "A designer bandhgala featuring carefully selected stitch detailing.",
+      "imageUrl": "/images/vasl/products/vasl-look-08.jpg"
+    },
+    {
+      "id": "bandhgala-003",
+      "name": "Hunting Bandhgala Set",
+      "category": "Jodhpuri & Bandhgala",
+      "description": "A distinctive hunting bandhgala set inspired by classic menswear tailoring.",
+      "imageUrl": "/images/vasl/products/vasl-look-09.jpg"
+    },
+    {
+      "id": "sherwani-001",
+      "name": "Embroidered Wedding Sherwani",
+      "category": "Sherwanis",
+      "description": "A groom-ready sherwani with rich embroidery and traditional detailing.",
+      "imageUrl": "/images/vasl/products/vasl-look-11.jpg"
+    },
+    {
+      "id": "sherwani-002",
+      "name": "Sherwani with Velvet Stole",
+      "category": "Sherwanis",
+      "description": "An embroidered sherwani paired with a coordinated velvet stole.",
+      "imageUrl": "/images/vasl/products/vasl-look-12.jpg"
+    },
+    {
+      "id": "sherwani-003",
+      "name": "Classic Cream Sherwani",
+      "category": "Sherwanis",
+      "description": "A refined light-tone sherwani for wedding ceremonies and receptions.",
+      "imageUrl": "/images/vasl/products/vasl-look-13.jpg"
+    },
+    {
+      "id": "kurta-set-001",
+      "name": "Embroidered Kurta Jacket Set",
+      "category": "Kurta Jacket Sets",
+      "description": "A men's embroidered kurta paired with a coordinated designer jacket.",
+      "imageUrl": "/images/vasl/products/vasl-look-16.jpg"
+    },
+    {
+      "id": "kurta-set-002",
+      "name": "Front-Open Sleeveless Jacket Set",
+      "category": "Kurta Jacket Sets",
+      "description": "A front-open sleeveless jacket styled with a coordinated kurta set.",
+      "imageUrl": "/images/vasl/products/vasl-look-17.jpg"
+    },
+    {
+      "id": "accessory-001",
+      "name": "Formal Bow Tie",
+      "category": "Accessories",
+      "description": "A classic finishing accessory for tuxedos and formal suits.",
+      "imageUrl": "/images/vasl/products/vasl-look-18.jpg"
+    },
+    {
+      "id": "accessory-002",
+      "name": "Pocket Square",
+      "category": "Accessories",
+      "description": "A refined pocket square to complement designer suits and tuxedos.",
+      "imageUrl": "/images/vasl/products/vasl-look-19.jpg"
+    }
+  ],
+  "enquiries": [
+    {
+      "name": "nihal ",
+      "email": "baigimad96@gmail.com",
+      "phone": "",
+      "message": "hello",
+      "createdAt": "2026-11-16T19:45:18.622Z",
+      "id": 1
+    },
+    {
+      "name": "Saif",
+      "email": "sAIF@gmail.com",
+      "phone": "8645678898",
+      "message": "hello we want to design a tded",
+      "createdAt": "2026-11-23T07:24:02.853Z",
+      "id": 2
+    }
+  ]
+}

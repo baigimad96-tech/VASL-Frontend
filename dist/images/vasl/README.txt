@@ -1,0 +1,1 @@
+VASL static menswear image assets. All paths are local and referenced by db.json. These are AI-generated visual mockups based on the Instagram screenshots, not actual product photographs. Replace them with VASL's original product photographs when available.

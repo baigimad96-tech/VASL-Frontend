@@ -1,0 +1,11 @@
+VASL Designer Lounge — Typography Refinement
+
+Updated src/styles.css with a consistent editorial typography system:
+- Playfair Display for premium display headings and product/category titles
+- DM Sans for readable body copy, navigation, labels and buttons
+- More consistent heading hierarchy, line-height, letter spacing and responsive sizes
+- Improved contrast for text over the hero and on light sections
+
+No JSX, product data, images, routing, or original logo files were changed.
+
+Note: Build was not verified in this environment because the uploaded node_modules folder does not contain the Vite executable. Run `npm install` and then `npm run build` in the project folder before deployment.
