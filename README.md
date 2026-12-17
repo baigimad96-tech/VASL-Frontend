@@ -41,6 +41,20 @@ users can submit reviews but cannot edit or delete them. Enquiries require
 login and appear in the signed-in user’s inbox; staff can reply, and users can
 follow up. Product images are uploaded as files.
 
+## Browser notifications
+
+Signed-in users and staff can enable browser notifications from the Enquiries
+page. Foreground alerts appear in the site and as a browser notification;
+background alerts are handled by the service worker. Production sites must use
+HTTPS. iPhone web push requires the site to be installed as a Home Screen web
+app and supported by the iOS version.
+
+Set `FIREBASE_SERVICE_ACCOUNT_JSON` on the Django service in Render to the
+Firebase project's service-account JSON. Keep this private key on the backend
+only. Apply the new database migration with `python manage.py migrate` before
+deploying. Enquiry and reply messages remain available in the existing inbox
+even if browser push is not enabled.
+
 The website runs at `http://localhost:5173`, and the local API runs at
 `http://localhost:8000/api`. During development, Vite proxies `/api` requests
 to Django at `http://127.0.0.1:8000`; set `VITE_DJANGO_URL` if Django runs on a

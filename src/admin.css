@@ -331,6 +331,85 @@
   line-height: 1.8;
 }
 
+.push-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid #ded9ce;
+  background: #fbf9f4;
+}
+
+.push-settings strong {
+  font-size: 12px;
+}
+
+.push-settings p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+.push-settings .button {
+  flex: 0 0 auto;
+}
+
+.push-settings .button-outline {
+  border-color: #b8afa0;
+  background: transparent;
+}
+
+.push-settings .button-outline:hover {
+  background: #eee8dc;
+}
+
+.push-live-toast {
+  position: fixed;
+  z-index: 50;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  width: min(420px, calc(100vw - 32px));
+  align-items: stretch;
+  border: 1px solid #d5c8b3;
+  background: #fbf9f4;
+  box-shadow: 0 12px 40px rgb(20 20 18 / 20%);
+}
+
+.push-live-toast-content,
+.push-live-toast-dismiss {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.push-live-toast-content {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  padding: 16px;
+  text-align: left;
+}
+
+.push-live-toast-content strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.push-live-toast-content span {
+  color: var(--ink-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.push-live-toast-dismiss {
+  padding: 12px;
+  color: var(--ink-light);
+  font-size: 10px;
+}
+
 .inbox-layout {
   display: grid;
   width: min(100%, 1200px);

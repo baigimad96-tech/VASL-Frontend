@@ -32,8 +32,8 @@ export default function Header() {
     try {
       await signOut();
       navigate("/");
-    } catch {
-      setLogoutError("Signed out locally; the refresh token could not be revoked.");
+    } catch (error) {
+      setLogoutError(error.message || "Signed out locally; server-side cleanup failed.");
     }
   }
 

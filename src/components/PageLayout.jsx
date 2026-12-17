@@ -1,11 +1,14 @@
 import React from "react";
 import { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
+import { useAuth } from "../auth/AuthContext.jsx";
 
 export default function PageLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { pushToast, dismissPushToast } = useAuth();
 
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
@@ -84,6 +87,26 @@ export default function PageLayout() {
     <>
       <div aria-hidden="true" className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <Header />
+      {pushToast && (
+        <aside aria-live="polite" className="push-live-toast" role="status">
+          <button
+            className="push-live-toast-content"
+            onClick={() => navigate(pushToast.url)}
+            type="button"
+          >
+            <strong>{pushToast.title}</strong>
+            <span>{pushToast.body}</span>
+          </button>
+          <button
+            aria-label="Dismiss notification"
+            className="push-live-toast-dismiss"
+            onClick={dismissPushToast}
+            type="button"
+          >
+            Dismiss
+          </button>
+        </aside>
+      )}
       <main className="page-transition" key={location.pathname}>
         <Outlet />
       </main>

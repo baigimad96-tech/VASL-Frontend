@@ -7,7 +7,14 @@ function formatDate(value) {
 }
 
 export default function EnquiriesPage() {
-  const { user, refreshNotifications } = useAuth();
+  const {
+    user,
+    refreshNotifications,
+    pushStatus,
+    pushError,
+    enablePushNotifications,
+    disablePushNotifications,
+  } = useAuth();
   const [enquiries, setEnquiries] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [thread, setThread] = useState(null);
@@ -79,6 +86,35 @@ export default function EnquiriesPage() {
             ? "Read each enquiry and reply in its conversation. Original enquiry details cannot be edited."
             : "Your enquiries and the VASL team’s replies are kept together here."}
         </p>
+        <div className="push-settings">
+          <div>
+            <strong>Browser notifications</strong>
+            <p>
+              {pushError ||
+                (pushStatus === "enabled"
+                  ? "Notifications are enabled on this browser."
+                  : "Get an alert when there is a new enquiry or reply.")}
+            </p>
+          </div>
+          {pushStatus === "enabled" ? (
+            <button
+              className="button button-outline"
+              onClick={disablePushNotifications}
+              type="button"
+            >
+              Turn off
+            </button>
+          ) : (
+            <button
+              className="button button-dark"
+              disabled={pushStatus === "loading"}
+              onClick={enablePushNotifications}
+              type="button"
+            >
+              {pushStatus === "loading" ? "Enabling…" : "Enable notifications"}
+            </button>
+          )}
+        </div>
       </header>
 
       {error && <p className="error-message" role="alert">{error}</p>}
