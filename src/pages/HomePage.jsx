@@ -188,6 +188,18 @@ export default function HomePage() {
   const { data: business } = useResource("/business");
   const { data: reviewData } = useResource("/reviews");
   const branches = Array.isArray(business?.branches) ? business.branches : [];
+  const [branchIndex, setBranchIndex] = useState(0);
+
+  useEffect(() => {
+    setBranchIndex(0);
+    if (branches.length < 2) return undefined;
+    const timer = setInterval(() => {
+      setBranchIndex((current) => (current + 1) % branches.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [branches.length]);
+
+  const activeBranch = branches[branchIndex % (branches.length || 1)] || null;
 
   const featuredProducts = products
     ? featureCategories
@@ -314,14 +326,19 @@ export default function HomePage() {
           </div>
         ))}
 
-        <div className="hs-chip">
+        <div aria-live="polite" className="hs-chip">
           <span className="hs-chip-dot" />
-          <span>
-            {branches[0]
-              ? `${branches[0].name} · ${formatBranchHours(branches[0])}`
+          <span
+            className="hs-chip-text"
+            key={activeBranch?.id || activeBranch?.name || "empty"}
+          >
+            {activeBranch
+              ? `${activeBranch.name} · ${formatBranchHours(activeBranch)}`
               : "Branch hours not set"}
           </span>
-          <em>{branches.length} {branches.length === 1 ? "location" : "locations"} · Bhopal</em>
+          {branches.length > 0 && (
+            <em>{branches.length} {branches.length === 1 ? "location" : "locations"} · Bhopal</em>
+          )}
         </div>
 
         <button
@@ -562,21 +579,35 @@ export default function HomePage() {
           <ul className="visit-list">
             <li>
               <MapPin size={16} />
-              <span>
-                {branches.length
-                  ? branches.map((branch) => `${branch.name}: ${branch.address}`).join(" · ")
-                  : business?.address || "Visit our VASL Designer Lounge in Bhopal"}
-              </span>
+              <div className="visit-list-lines">
+                {branches.length ? (
+                  branches.map((branch) => (
+                    <span key={branch.id || branch.name}>
+                      <strong>{branch.name}:</strong> {branch.address}
+                    </span>
+                  ))
+                ) : (
+                  <span>
+                    {business?.address || "Visit our VASL Designer Lounge in Bhopal"}
+                  </span>
+                )}
+              </div>
             </li>
             <li>
               <Clock size={16} />
-              <span>
-                {branches.length
-                  ? branches.map((branch) => `${branch.name}: ${formatBranchHours(branch)}`).join(" · ")
-                  : "Branch hours not set"}
-              </span>
+              <div className="visit-list-lines">
+                {branches.length ? (
+                  branches.map((branch) => (
+                    <span key={branch.id || branch.name}>
+                      <strong>{branch.name}:</strong> {formatBranchHours(branch)}
+                    </span>
+                  ))
+                ) : (
+                  <span>Branch hours not set</span>
+                )}
+              </div>
             </li>
-            <li>
+            <li className="visit-list-single">
               <Phone size={16} />
               <a href={`tel:${phoneDigits}`}>{phone}</a>
             </li>
