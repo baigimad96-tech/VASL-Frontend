@@ -1,9 +1,20 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { apiRequest } from "../lib/api.js";
 import { useAuth } from "../auth/AuthContext.jsx";
 
 function formatDate(value) {
   return new Date(value).toLocaleString();
+}
+
+function getWhatsAppUrl(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.length === 10) return `https://wa.me/91${digits}`;
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return `https://wa.me/91${digits.slice(1)}`;
+  }
+  return `https://wa.me/${digits}`;
 }
 
 export default function EnquiriesPage() {
@@ -23,6 +34,9 @@ export default function EnquiriesPage() {
   const [sending, setSending] = useState(false);
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
+  const whatsappUrl = user.is_staff && thread
+    ? getWhatsAppUrl(thread.enquiry.phone)
+    : "";
 
   const loadEnquiries = useCallback(async () => {
     try {
@@ -164,6 +178,19 @@ export default function EnquiriesPage() {
                     Received {formatDate(thread.enquiry.createdAt)}
                   </time>
                 </div>
+                {whatsappUrl && (
+                  <a
+                    aria-label={`Contact ${thread.enquiry.name} on WhatsApp`}
+                    className="thread-whatsapp"
+                    href={whatsappUrl}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <MessageCircle aria-hidden="true" size={18} />
+                    <span>Contact on WhatsApp</span>
+                    <ArrowUpRight aria-hidden="true" size={15} />
+                  </a>
+                )}
               </header>
               <div aria-live="polite" className="thread-messages">
                 {thread.messages.map((message) => (

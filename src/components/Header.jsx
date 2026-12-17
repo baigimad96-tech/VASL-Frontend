@@ -19,13 +19,27 @@ export default function Header() {
   const navigate = useNavigate();
   const {
     user,
-    loading,
     notificationError,
     signOut,
     unreadCount,
   } = useAuth();
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
 
   async function handleSignOut() {
     setLogoutError("");
@@ -34,6 +48,7 @@ export default function Header() {
       navigate("/");
     } catch (error) {
       setLogoutError(error.message || "Signed out locally; server-side cleanup failed.");
+      setMenuOpen(true);
     }
   }
 
@@ -50,16 +65,47 @@ export default function Header() {
             VASL <span>DESIGNER LOUNGE</span>
           </span>
         </NavLink>
-        <button
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          type="button"
+        <div className="header-controls">
+          {user ? (
+            <button
+              className="nav-auth-quick"
+              onClick={handleSignOut}
+              type="button"
+            >
+              Log out
+            </button>
+          ) : (
+            <NavLink
+              className="nav-auth-quick"
+              onClick={() => setMenuOpen(false)}
+              to="/login"
+            >
+              Log in
+            </NavLink>
+          )}
+          <button
+            aria-expanded={menuOpen}
+            aria-controls="site-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            type="button"
+          >
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+        {menuOpen && (
+          <button
+            aria-label="Close navigation menu"
+            className="nav-scrim"
+            onClick={() => setMenuOpen(false)}
+            type="button"
+          />
+        )}
+        <nav
+          className={`main-nav${menuOpen ? " is-open" : ""}`}
+          id="site-navigation"
         >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
-        <nav className={`main-nav${menuOpen ? " is-open" : ""}`}>
           {links.map((link) => (
             <NavLink
               end={link.to === "/"}
@@ -91,7 +137,7 @@ export default function Header() {
               )}
             </NavLink>
           )}
-          {!loading && !user && (
+          {!user && (
             <>
               <NavLink onClick={() => setMenuOpen(false)} to="/login">
                 Log in
@@ -106,7 +152,11 @@ export default function Header() {
               Log out
             </button>
           )}
-          <NavLink className="nav-cta" to="/address">
+          <NavLink
+            className="nav-cta"
+            onClick={() => setMenuOpen(false)}
+            to="/address"
+          >
             Visit us <ArrowUpRight size={14} />
           </NavLink>
           {logoutError && <span className="nav-auth-error">{logoutError}</span>}
