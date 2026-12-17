@@ -27,6 +27,34 @@ function getFirebaseApp() {
   return app;
 }
 
+function waitForServiceWorkerActivation(worker) {
+  if (worker.state === "activated") return Promise.resolve();
+
+  return new Promise((resolve, reject) => {
+    let timeoutId;
+    const finish = (error) => {
+      window.clearTimeout(timeoutId);
+      worker.removeEventListener("statechange", onStateChange);
+      if (error) reject(error);
+      else resolve();
+    };
+    const onStateChange = () => {
+      if (worker.state === "activated") {
+        finish();
+      } else if (worker.state === "redundant") {
+        finish(new Error("The notification service worker failed to activate. Refresh and try again."));
+      }
+    };
+
+    timeoutId = window.setTimeout(
+      () => finish(new Error("The notification service worker took too long to activate. Refresh and try again.")),
+      10000,
+    );
+    worker.addEventListener("statechange", onStateChange);
+    onStateChange();
+  });
+}
+
 async function getMessagingIfSupported() {
   if (
     typeof window === "undefined" ||
@@ -42,7 +70,16 @@ async function getServiceWorkerRegistration() {
   if (!window.isSecureContext) {
     throw new Error("Browser notifications require HTTPS or localhost.");
   }
-  return navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  await navigator.serviceWorker.register(
+    "/firebase-messaging-sw.js",
+  );
+  const activeRegistration = await navigator.serviceWorker.ready;
+  const activeWorker = activeRegistration.active;
+  if (!activeWorker) {
+    throw new Error("The notification service worker is not active. Refresh and try again.");
+  }
+  await waitForServiceWorkerActivation(activeWorker);
+  return activeRegistration;
 }
 
 export async function registerBrowserPush() {
