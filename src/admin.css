@@ -668,6 +668,48 @@
   color: #5b554b;
 }
 
+.branch-hours {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 8px 0 0;
+  color: var(--ink-light);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.branch-hours svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.footer-branch {
+  display: grid;
+  gap: 5px;
+}
+
+.dashboard-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dashboard-day-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #d5cec0;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.dashboard-day-option input[type="checkbox"] {
+  width: 16px;
+  min-height: 16px;
+}
+
 .review-skeleton {
   display: grid;
   min-height: 235px;

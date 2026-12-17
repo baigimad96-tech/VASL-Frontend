@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthContext.jsx";
 import PageIntro from "../components/PageIntro.jsx";
 import useResource from "../hooks/useResource.js";
 import { API_URL, apiRequest, isSet } from "../lib/api.js";
+import { formatBranchHours } from "../lib/branchHours.js";
 
 function ContactDetails() {
   const { data: business, loading, error } = useResource("/business");
@@ -27,6 +28,11 @@ function ContactDetails() {
     );
   }
 
+  const address = business.branches?.length
+    ? business.branches
+        .map((branch) => `${branch.name}: ${branch.address} · ${formatBranchHours(branch)}`)
+        .join(" | ")
+    : business.address;
   const details = [
     { icon: Phone, label: "Phone", value: business.phone, href: `tel:${business.phone}` },
     {
@@ -36,7 +42,7 @@ function ContactDetails() {
       href: `https://wa.me/${business.whatsapp?.replace(/\D/g, "")}`,
     },
     { icon: Mail, label: "Email", value: business.email, href: `mailto:${business.email}` },
-    { icon: MapPin, label: "Address", value: business.address, href: "" },
+    { icon: MapPin, label: "Address", value: address, href: "" },
   ];
 
   return (

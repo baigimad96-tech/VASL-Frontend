@@ -15,6 +15,7 @@ import ProductCard from "../components/ProductCard.jsx";
 import ProductGridSkeleton from "../components/ProductGridSkeleton.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import useResource from "../hooks/useResource.js";
+import { formatBranchHours } from "../lib/branchHours.js";
 
 /*
   PHOTOS: put VASL's own photos in  public/images/vasl/
@@ -186,6 +187,7 @@ export default function HomePage() {
   const { data: categories } = useResource("/categories");
   const { data: business } = useResource("/business");
   const { data: reviewData } = useResource("/reviews");
+  const branches = Array.isArray(business?.branches) ? business.branches : [];
 
   const featuredProducts = products
     ? featureCategories
@@ -254,7 +256,7 @@ export default function HomePage() {
   const stats = [
     { value: reviewRating, label: "Star rating from customers" },
     { value: `${reviewCount}+`, label: "Customer ratings" },
-    { value: "7", label: "Days open every week" },
+    { value: branches.length, label: "Branch locations" },
     { value: categoryList.length || 8, label: "Categories to explore" },
   ];
 
@@ -314,8 +316,12 @@ export default function HomePage() {
 
         <div className="hs-chip">
           <span className="hs-chip-dot" />
-          <span>Open daily · till 9:30 PM</span>
-          <em>Two locations · Bhopal</em>
+          <span>
+            {branches[0]
+              ? `${branches[0].name} · ${formatBranchHours(branches[0])}`
+              : "Branch hours not set"}
+          </span>
+          <em>{branches.length} {branches.length === 1 ? "location" : "locations"} · Bhopal</em>
         </div>
 
         <button
@@ -557,13 +563,18 @@ export default function HomePage() {
             <li>
               <MapPin size={16} />
               <span>
-                {business?.address ||
-                  "Second Floor, Mona Palace, Moti Masjid Road, Peer Gate, Bhopal 462001"}
+                {branches.length
+                  ? branches.map((branch) => `${branch.name}: ${branch.address}`).join(" · ")
+                  : business?.address || "Visit our VASL Designer Lounge in Bhopal"}
               </span>
             </li>
             <li>
               <Clock size={16} />
-              <span>{business?.openingHours || "Open daily · till 9:30 PM"}</span>
+              <span>
+                {branches.length
+                  ? branches.map((branch) => `${branch.name}: ${formatBranchHours(branch)}`).join(" · ")
+                  : "Branch hours not set"}
+              </span>
             </li>
             <li>
               <Phone size={16} />

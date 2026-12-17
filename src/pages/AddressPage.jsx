@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import ContactBanner from "../components/ContactBanner.jsx";
 import PageIntro from "../components/PageIntro.jsx";
 import useResource from "../hooks/useResource.js";
-import { API_URL, isSet } from "../lib/api.js";
+import { formatBranchHours } from "../lib/branchHours.js";
+import { API_URL } from "../lib/api.js";
 
 export default function AddressPage() {
   const { data: business, loading, error } = useResource("/business");
@@ -56,6 +57,10 @@ export default function AddressPage() {
                         <div>
                           <strong>{branch.name}</strong>
                           <p className="contact-info-value">{branch.address}</p>
+                          <p className="branch-hours">
+                            <Clock3 aria-hidden="true" size={14} />
+                            {formatBranchHours(branch)}
+                          </p>
                         </div>
                         {branch.mapsUrl && (
                           <a href={branch.mapsUrl} rel="noreferrer" target="_blank">Get directions <MapPin size={14} /></a>
@@ -65,20 +70,6 @@ export default function AddressPage() {
                   </div>
                 </div>
               </div>
-              <div className="address-detail">
-                <span className="contact-info-icon">
-                  <Clock3 size={18} />
-                </span>
-                <div>
-                  <span className="contact-info-label">Opening hours</span>
-                  <p className="contact-info-value">
-                    {isSet(business?.openingHours)
-                      ? business.openingHours
-                      : "Add your opening hours to the business details"}
-                  </p>
-                </div>
-              </div>
-
             </div>
           )}
         </div>

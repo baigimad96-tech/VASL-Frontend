@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../lib/api.js";
+import { BRANCH_DAYS, formatBranchHours } from "../lib/branchHours.js";
 
 const iconPaths = {
   shirt: '<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/>',
@@ -84,6 +85,9 @@ const resources = [
       { name: "name", label: "Name", required: true },
       { name: "address", label: "Address", required: true },
       { name: "mapsUrl", label: "Maps URL", type: "url" },
+      { name: "openingTime", label: "Opening time", type: "time" },
+      { name: "closingTime", label: "Closing time", type: "time" },
+      { name: "closedDays", label: "Closed days", type: "days" },
     ],
   },
   {
@@ -137,6 +141,9 @@ function recordSummary(record, resource) {
     };
     return `${record.rating}/5 · ${record.title || "Review"} · ${record.comment} · ${statusLabels[record.status] || record.status}`;
   }
+  if (resource.key === "branches") {
+    return `${record.address} · ${formatBranchHours(record)}`;
+  }
   return record.category || record.address || record.email || record.createdAt ||
     record.blurb || record.message || record.id;
 }
@@ -188,7 +195,16 @@ function AdminResource({ resource }) {
       Object.fromEntries(
         resource.fields
           .filter((field) => field.type !== "file")
-          .map((field) => [field.name, record?.[field.name] ?? ""]),
+          .map((field) => {
+            const rawValue = record?.[field.name];
+            if (field.type === "days") {
+              return [field.name, Array.isArray(rawValue) ? rawValue : []];
+            }
+            if (field.type === "time") {
+              return [field.name, rawValue ? String(rawValue).slice(0, 5) : ""];
+            }
+            return [field.name, rawValue ?? ""];
+          }),
       ),
     );
     setImageFile(null);
@@ -212,20 +228,60 @@ function AdminResource({ resource }) {
     setValues((current) => ({ ...current, [field.name]: value }));
   }
 
+  function toggleDay(fieldName, dayKey) {
+    setValues((current) => {
+      const selected = new Set(Array.isArray(current[fieldName]) ? current[fieldName] : []);
+      if (selected.has(dayKey)) {
+        selected.delete(dayKey);
+      } else {
+        selected.add(dayKey);
+      }
+      return {
+        ...current,
+        [fieldName]: BRANCH_DAYS.map((day) => day.key).filter((key) => selected.has(key)),
+      };
+    });
+  }
+
   async function saveRecord(event) {
     event.preventDefault();
     setSaving(true);
     setError("");
-    const body = new FormData();
-    resource.fields.forEach((field) => {
-      if (field.type === "file") {
-        if (imageFile) body.append(field.name, imageFile);
-        return;
-      }
-      const value = values[field.name] ?? "";
-      if (field.type === "number" && value === "") return;
-      body.append(field.name, String(value));
-    });
+
+    const usesMultipart = resource.fields.some((field) => field.type === "file");
+    let body;
+    let headers;
+
+    if (usesMultipart) {
+      const formData = new FormData();
+      resource.fields.forEach((field) => {
+        if (field.type === "file") {
+          if (imageFile) formData.append(field.name, imageFile);
+          return;
+        }
+        const value = values[field.name] ?? "";
+        if (field.type === "number" && value === "") return;
+        formData.append(field.name, String(value));
+      });
+      body = formData;
+    } else {
+      const payload = {};
+      resource.fields.forEach((field) => {
+        if (field.type === "days") {
+          payload[field.name] = Array.isArray(values[field.name]) ? values[field.name] : [];
+          return;
+        }
+        const value = values[field.name] ?? "";
+        if (field.type === "time") {
+          payload[field.name] = value || null;
+          return;
+        }
+        if (field.type === "number" && value === "") return;
+        payload[field.name] = value;
+      });
+      headers = { "Content-Type": "application/json" };
+      body = JSON.stringify(payload);
+    }
 
     const url = editing && !resource.singleton
       ? `${resource.endpoint}/${encodeURIComponent(editing.id)}`
@@ -233,6 +289,7 @@ function AdminResource({ resource }) {
     try {
       await apiRequest(url, {
         method: editing ? "PATCH" : "POST",
+        headers,
         body,
       });
       closeForm();
@@ -320,8 +377,38 @@ function AdminResource({ resource }) {
             <button className="text-button" onClick={closeForm} type="button">Cancel</button>
           </div>
           <div className="dashboard-fields">
-            {resource.fields.map((field) => (
-              <label className={field.type === "textarea" ? "dashboard-field dashboard-field-wide" : "dashboard-field"} key={field.name}>
+            {resource.fields.map((field) => {
+              if (field.type === "days") {
+                return (
+                  <div className="dashboard-field dashboard-field-wide" key={field.name}>
+                    <span>{field.label}</span>
+                    <div className="dashboard-days" role="group" aria-label={field.label}>
+                      {BRANCH_DAYS.map((day) => {
+                        const checked = Array.isArray(values[field.name]) && values[field.name].includes(day.key);
+                        return (
+                          <label className="dashboard-day-option" key={day.key}>
+                            <input
+                              checked={checked}
+                              onChange={() => toggleDay(field.name, day.key)}
+                              type="checkbox"
+                            />
+                            <span>{day.short}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              }
+              return (
+              <label
+                className={
+                  field.type === "textarea"
+                    ? "dashboard-field dashboard-field-wide"
+                    : "dashboard-field"
+                }
+                key={field.name}
+              >
                 {field.label}
                 {field.type === "file" ? (
                   <>
@@ -371,7 +458,8 @@ function AdminResource({ resource }) {
                   />
                 )}
               </label>
-            ))}
+              );
+            })}
           </div>
           <button className="button button-dark" disabled={saving} type="submit">
             {saving ? "Saving…" : editing ? "Save changes" : "Create"}

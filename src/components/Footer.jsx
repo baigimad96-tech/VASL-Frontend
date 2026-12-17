@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import useResource from "../hooks/useResource.js";
+import { formatBranchHours } from "../lib/branchHours.js";
 import { isSet } from "../lib/api.js";
 
 export default function Footer() {
@@ -58,9 +59,12 @@ export default function Footer() {
             </a>
           )}
           {business?.branches?.length ? business.branches.map((branch) => (
-            <a className="footer-muted" href={branch.mapsUrl} key={branch.id} rel="noreferrer" target="_blank">
-              <MapPin size={14} /> {branch.name}: {branch.address}
-            </a>
+            <div className="footer-branch" key={branch.id}>
+              <a className="footer-muted" href={branch.mapsUrl} rel="noreferrer" target="_blank">
+                <MapPin size={14} /> {branch.name}: {branch.address}
+              </a>
+              <span className="footer-muted">{formatBranchHours(branch)}</span>
+            </div>
           )) : isSet(business?.address) && (
             <span className="footer-muted"><MapPin size={14} /> {business.address}</span>
           )}
