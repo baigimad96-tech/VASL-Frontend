@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import ContactBanner from "../components/ContactBanner.jsx";
 import ProductCard from "../components/ProductCard.jsx";
+import ProductGridSkeleton from "../components/ProductGridSkeleton.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import useResource from "../hooks/useResource.js";
 
@@ -205,9 +206,13 @@ export default function HomePage() {
     [total],
   );
 
-  /* Auto-advance: always on. Clicking arrows/dots restarts the timer. */
+  /* Let touch users swipe through slides without the carousel moving on its own. */
   useEffect(() => {
-    if (total < 2) return undefined;
+    const touchDevice = window.matchMedia(
+      "(max-width: 760px), (hover: none), (pointer: coarse)",
+    ).matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (total < 2 || touchDevice || reducedMotion) return undefined;
     const timer = setTimeout(next, AUTOPLAY_MS);
     return () => clearTimeout(timer);
   }, [active, next, total]);
@@ -279,6 +284,8 @@ export default function HomePage() {
             <img
               alt={slide.alt}
               className="hs-image"
+              decoding="async"
+              fetchpriority={i === 0 ? "high" : "auto"}
               loading={i === 0 ? "eager" : "lazy"}
               onError={hideBroken}
               src={slide.image}
@@ -459,7 +466,12 @@ export default function HomePage() {
             </Link>
           </div>
         </Reveal>
-        {loading && <p className="status-message">Loading the collection…</p>}
+        {loading && (
+          <ProductGridSkeleton
+            className="product-grid-featured first-look-grid"
+            count={6}
+          />
+        )}
         {error && (
           <p className="error-message">
             Couldn't load the collection. Check that the backend API is running.

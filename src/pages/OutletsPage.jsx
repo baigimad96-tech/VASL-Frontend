@@ -2,6 +2,7 @@ import React from "react";
 import { useMemo, useState } from "react";
 import PageIntro from "../components/PageIntro.jsx";
 import ProductCard from "../components/ProductCard.jsx";
+import ProductGridSkeleton from "../components/ProductGridSkeleton.jsx";
 import ContactBanner from "../components/ContactBanner.jsx";
 import categories from "../data/categories.js";
 import useResource from "../hooks/useResource.js";
@@ -61,9 +62,7 @@ export default function OutletsPage() {
           ))}
         </div>
         {loading && (
-          <p aria-live="polite" className="status-message">
-            Loading products from our collection…
-          </p>
+          <ProductGridSkeleton count={6} />
         )}
         {error && (
           <p aria-live="polite" className="error-message">

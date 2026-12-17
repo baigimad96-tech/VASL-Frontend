@@ -23,7 +23,11 @@ export default function Footer() {
         </div>
         <div className="footer-column">
           <span className="footer-label">Get in touch</span>
-          {loading && <span className="footer-muted">Loading details…</span>}
+          {loading && (
+            <span aria-live="polite" className="footer-muted footer-loading" role="status">
+              Loading details…
+            </span>
+          )}
           {error && (
             <span className="footer-muted">
               Start the backend API to load contact details.
