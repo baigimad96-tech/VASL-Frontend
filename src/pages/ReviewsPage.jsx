@@ -2,6 +2,10 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { apiRequest } from "../lib/api.js";
+import {
+  fetchPublicResource,
+  getCachedPublicResource,
+} from "../lib/publicResources.js";
 
 function ReviewCard({ review, status }) {
   return (
@@ -24,19 +28,21 @@ function ReviewCard({ review, status }) {
 
 export default function ReviewsPage() {
   const { user } = useAuth();
-  const [reviews, setReviews] = useState([]);
+  const cachedReviews = getCachedPublicResource("/reviews");
+  const [reviews, setReviews] = useState(() =>
+    (cachedReviews || []).filter((review) => review.status === "approved"),
+  );
   const [myReviews, setMyReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(cachedReviews === null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [values, setValues] = useState({ rating: "0", title: "", comment: "" });
 
-  const loadReviews = useCallback(async () => {
-    setLoading(true);
+  const loadReviews = useCallback(async (force = false) => {
     setError("");
     try {
       const [allReviews, ownReviews] = await Promise.all([
-        apiRequest("/reviews"),
+        fetchPublicResource("/reviews", { force }),
         user ? apiRequest("/reviews/mine") : Promise.resolve([]),
       ]);
       setReviews(allReviews.filter((review) => review.status === "approved"));
@@ -66,7 +72,7 @@ export default function ReviewsPage() {
         }),
       });
       setValues({ rating: "0", title: "", comment: "" });
-      await loadReviews();
+      await loadReviews(true);
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -94,7 +100,22 @@ export default function ReviewsPage() {
 
       {error && <p className="error-message" role="alert">{error}</p>}
       {loading ? (
-        <p className="status-message">Loading reviews…</p>
+        <div
+          aria-busy="true"
+          aria-label="Loading reviews"
+          className="reviews-grid reviews-loading"
+          role="status"
+        >
+          {[0, 1, 2].map((item) => (
+            <article aria-hidden="true" className="review-skeleton" key={item}>
+              <span className="product-skeleton-line product-skeleton-category" />
+              <span className="product-skeleton-line product-skeleton-title" />
+              <span className="product-skeleton-line product-skeleton-description" />
+              <span className="product-skeleton-line product-skeleton-description short" />
+              <span className="product-skeleton-line review-skeleton-author" />
+            </article>
+          ))}
+        </div>
       ) : reviews.length ? (
         <div className="reviews-grid">
           {reviews.map((review) => <ReviewCard key={review.id} review={review} />)}

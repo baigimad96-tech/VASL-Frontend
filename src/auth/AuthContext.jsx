@@ -7,6 +7,7 @@ import React, {
   useState,
 } from "react";
 import {
+  AUTH_SESSION_EXPIRED_EVENT,
   apiRequest,
   clearAuthSession,
   fetchJson,
@@ -22,6 +23,7 @@ import {
 
 const AuthContext = createContext(null);
 const PUSH_DISABLED_KEY = "vasl-push-disabled:";
+const PUSH_ENABLED_KEY = "vasl-push-enabled:";
 
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState({ user: null, loading: true });
@@ -47,13 +49,23 @@ export function AuthProvider({ children }) {
       })
       .catch((error) => {
         if (!active) return;
-        if (error.status === 401) clearAuthSession();
-        setAuth({ user: null, loading: false });
+        if (error.status === 401 || !readAuthSession()?.access) {
+          clearAuthSession();
+          setAuth({ user: null, loading: false });
+          return;
+        }
+        setAuth({ user: session.user || null, loading: false });
       });
 
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const handleSessionExpired = () => setAuth({ user: null, loading: false });
+    window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+    return () => window.removeEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
   }, []);
 
   const refreshNotifications = useCallback(async () => {
@@ -77,8 +89,6 @@ export function AuthProvider({ children }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token }),
     });
-    setPushStatus("enabled");
-    setPushError("");
   }, []);
 
   const enablePushNotifications = useCallback(async () => {
@@ -88,7 +98,10 @@ export function AuthProvider({ children }) {
     try {
       const token = await registerBrowserPush();
       await savePushToken(token);
+      window.localStorage.setItem(`${PUSH_ENABLED_KEY}${auth.user.id}`, "true");
       window.localStorage.removeItem(`${PUSH_DISABLED_KEY}${auth.user.id}`);
+      setPushStatus("enabled");
+      setPushError("");
     } catch (error) {
       setPushStatus("error");
       setPushError(error.message);
@@ -108,6 +121,7 @@ export function AuthProvider({ children }) {
       }
       await removeBrowserPushToken();
       if (auth.user) {
+        window.localStorage.removeItem(`${PUSH_ENABLED_KEY}${auth.user.id}`);
         window.localStorage.setItem(`${PUSH_DISABLED_KEY}${auth.user.id}`, "true");
       }
       setPushStatus("disabled");
@@ -155,19 +169,47 @@ export function AuthProvider({ children }) {
   );
 
   useEffect(() => {
-    if (!auth.user || !("Notification" in window) || Notification.permission !== "granted") {
+    if (!auth.user) {
+      setPushStatus("idle");
+      setPushError("");
       return undefined;
     }
-    if (window.localStorage.getItem(`${PUSH_DISABLED_KEY}${auth.user.id}`) === "true") {
+    const enabledKey = `${PUSH_ENABLED_KEY}${auth.user.id}`;
+    const disabledKey = `${PUSH_DISABLED_KEY}${auth.user.id}`;
+    if (window.localStorage.getItem(disabledKey) === "true") {
       setPushStatus("disabled");
+      setPushError("");
       return undefined;
     }
+    const alreadyEnabled = window.localStorage.getItem(enabledKey) === "true";
+    if (alreadyEnabled) setPushStatus("enabled");
+    if (!("Notification" in window) || Notification.permission !== "granted") {
+      if (alreadyEnabled) {
+        setPushError("Notifications are not currently allowed in this browser.");
+      }
+      return undefined;
+    }
+
     let active = true;
     getCurrentBrowserPushToken()
-      .then((token) => (token && active ? savePushToken(token) : undefined))
+      .then(async (token) => {
+        if (!active) return;
+        if (!token) {
+          if (alreadyEnabled) {
+            setPushError("This browser could not restore its notification registration.");
+          }
+          return;
+        }
+        await savePushToken(token);
+        if (!active) return;
+        window.localStorage.setItem(enabledKey, "true");
+        window.localStorage.removeItem(disabledKey);
+        setPushStatus("enabled");
+        setPushError("");
+      })
       .catch((error) => {
         if (active) {
-          setPushStatus("error");
+          if (!alreadyEnabled) setPushStatus("error");
           setPushError(error.message);
         }
       });
@@ -232,26 +274,14 @@ export function AuthProvider({ children }) {
 
   async function signOut() {
     const session = readAuthSession();
-    let pushCleanupError;
-    const pushRemoved = await disablePushNotifications();
-    if (!pushRemoved) {
-      pushCleanupError = new Error("The browser push registration could not be removed.");
-    }
-    try {
-      if (session?.refresh) {
-        await fetchJson("/auth/logout", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ refresh: session.refresh }),
-        });
-      }
-    } finally {
-      clearAuthSession();
-      setAuth({ user: null, loading: false });
-    }
-    if (pushCleanupError) {
-      console.error("Could not unregister this browser's push token.", pushCleanupError);
-      throw new Error("Signed out, but this browser's push token could not be removed.");
+    clearAuthSession();
+    setAuth({ user: null, loading: false });
+    if (session?.refresh) {
+      await fetchJson("/auth/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh: session.refresh }),
+      });
     }
   }
 

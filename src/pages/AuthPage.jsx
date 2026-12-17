@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
 
@@ -9,6 +10,8 @@ export default function AuthPage({ mode }) {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
 
   if (loading) return <p className="auth-loading">Checking your account…</p>;
   if (user) return <Navigate replace to={user.is_staff ? "/dashboard" : "/"} />;
@@ -63,24 +66,54 @@ export default function AuthPage({ mode }) {
           </label>
           <label>
             Password
-            <input
-              autoComplete={isSignup ? "new-password" : "current-password"}
-              minLength={8}
-              name="password"
-              required
-              type="password"
-            />
+            <span className="password-input-wrap">
+              <input
+                autoComplete={isSignup ? "new-password" : "current-password"}
+                minLength={8}
+                name="password"
+                required
+                type={passwordVisible ? "text" : "password"}
+              />
+              <button
+                aria-label={passwordVisible ? "Hide password" : "Show password"}
+                aria-pressed={passwordVisible}
+                className="password-visibility-toggle"
+                onClick={() => setPasswordVisible(!passwordVisible)}
+                type="button"
+              >
+                {passwordVisible ? (
+                  <EyeOff aria-hidden="true" size={18} />
+                ) : (
+                  <Eye aria-hidden="true" size={18} />
+                )}
+              </button>
+            </span>
           </label>
           {isSignup && (
             <label>
               Confirm password
-              <input
-                autoComplete="new-password"
-                minLength={8}
-                name="password_confirm"
-                required
-                type="password"
-              />
+              <span className="password-input-wrap">
+                <input
+                  autoComplete="new-password"
+                  minLength={8}
+                  name="password_confirm"
+                  required
+                  type={confirmPasswordVisible ? "text" : "password"}
+                />
+                <button
+                  aria-label={confirmPasswordVisible ? "Hide confirm password" : "Show confirm password"}
+                  aria-pressed={confirmPasswordVisible}
+                  className="password-visibility-toggle"
+                  onClick={() => setConfirmPasswordVisible(!confirmPasswordVisible)}
+                  type="button"
+                >
+                  {confirmPasswordVisible ? (
+                    <EyeOff aria-hidden="true" size={18} />
+                  ) : (
+                    <Eye aria-hidden="true" size={18} />
+                  )}
+                </button>
+              </span>
             </label>
           )}
           {error && <p className="error-message" role="alert">{error}</p>}

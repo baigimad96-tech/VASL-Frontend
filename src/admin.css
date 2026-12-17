@@ -110,6 +110,37 @@
   outline: none;
 }
 
+.password-input-wrap {
+  position: relative;
+  display: block;
+}
+
+.auth-form .password-input-wrap input {
+  padding-right: 48px;
+}
+
+.password-visibility-toggle {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #75603f;
+  cursor: pointer;
+}
+
+.password-visibility-toggle:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #8d7959;
+  outline-offset: -3px;
+}
+
 .auth-form .button {
   justify-self: start;
 }
@@ -635,6 +666,37 @@
 
 .review-card-footer time {
   color: #5b554b;
+}
+
+.review-skeleton {
+  display: grid;
+  min-height: 235px;
+  align-content: start;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid #e0dace;
+  background: #fbf9f4;
+}
+
+.review-skeleton .product-skeleton-line {
+  width: 100%;
+}
+
+.review-skeleton .product-skeleton-category {
+  width: 30%;
+}
+
+.review-skeleton .product-skeleton-title {
+  width: 55%;
+}
+
+.review-skeleton .product-skeleton-description.short {
+  width: 70%;
+}
+
+.review-skeleton .review-skeleton-author {
+  width: 36%;
+  margin-top: 12px;
 }
 
 .review-contribute,

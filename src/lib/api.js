@@ -1,5 +1,7 @@
 export const API_URL = import.meta.env.VITE_API_URL || "/api";
 const AUTH_STORAGE_KEY = "vasl-auth";
+export const AUTH_SESSION_EXPIRED_EVENT = "vasl:session-expired";
+let refreshRequest;
 
 export function readAuthSession() {
   const stored = window.localStorage.getItem(AUTH_STORAGE_KEY);
@@ -19,6 +21,51 @@ export function writeAuthSession(session) {
 
 export function clearAuthSession() {
   window.localStorage.removeItem(AUTH_STORAGE_KEY);
+}
+
+function expireAuthSession() {
+  clearAuthSession();
+  window.dispatchEvent(new Event(AUTH_SESSION_EXPIRED_EVENT));
+}
+
+async function refreshAuthSession(session) {
+  const latestSession = readAuthSession();
+  if (latestSession?.refresh && latestSession.refresh !== session.refresh) {
+    return latestSession;
+  }
+  if (refreshRequest) return refreshRequest;
+
+  refreshRequest = (async () => {
+    const response = await fetch(`${API_URL}/auth/refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh: session.refresh }),
+    });
+    const currentSession = readAuthSession();
+    if (!response.ok) {
+      if (currentSession?.refresh && currentSession.refresh !== session.refresh) {
+        return currentSession;
+      }
+      expireAuthSession();
+      return null;
+    }
+
+    const tokens = await response.json();
+    if (currentSession?.refresh && currentSession.refresh !== session.refresh) {
+      return currentSession;
+    }
+    const updatedSession = {
+      ...(currentSession || session),
+      access: tokens.access,
+      refresh: tokens.refresh || session.refresh,
+    };
+    writeAuthSession(updatedSession);
+    return updatedSession;
+  })().finally(() => {
+    refreshRequest = undefined;
+  });
+
+  return refreshRequest;
 }
 
 async function readResponse(response) {
@@ -68,26 +115,17 @@ export async function apiRequest(path, options = {}) {
   let response = await send(session?.access);
   if (
     response.status === 401 &&
-    session?.refresh &&
     path !== "/auth/refresh" &&
     path !== "/auth/logout"
   ) {
-    const refreshed = await fetch(`${API_URL}/auth/refresh`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ refresh: session.refresh }),
-    });
-    if (refreshed.ok) {
-      const tokens = await refreshed.json();
-      const updatedSession = {
-        ...session,
-        access: tokens.access,
-        refresh: tokens.refresh || session.refresh,
-      };
-      writeAuthSession(updatedSession);
-      response = await send(updatedSession.access);
-    } else {
-      clearAuthSession();
+    if (session?.refresh) {
+      const updatedSession = await refreshAuthSession(session);
+      if (updatedSession?.access) {
+        response = await send(updatedSession.access);
+        if (response.status === 401) expireAuthSession();
+      }
+    } else if (session?.access) {
+      expireAuthSession();
     }
   }
   return readResponse(response);

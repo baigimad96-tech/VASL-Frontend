@@ -477,7 +477,7 @@ export default function HomePage() {
             Couldn't load the collection. Check that the backend API is running.
           </p>
         )}
-        {!loading && !error && (
+        {!loading && products && (
           <div className="product-grid product-grid-featured first-look-grid">
             {featuredProducts.map((product, index) => (
               <Reveal delay={index * 110} key={product.id}>

@@ -69,7 +69,7 @@ export default function OutletsPage() {
             Couldn't load products. Check that the backend API is running and try refreshing.
           </p>
         )}
-        {!loading && !error && visibleProducts.length > 0 && (
+        {!loading && visibleProducts.length > 0 && (
           <div className="product-grid">
             {visibleProducts.map((product, index) => (
               <ProductCard index={index} key={product.id} product={product} />

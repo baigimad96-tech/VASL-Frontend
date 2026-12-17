@@ -42,7 +42,7 @@ export default function AddressPage() {
               {API_URL} and try refreshing.
             </p>
           )}
-          {!loading && !error && (
+          {!loading && (!error || business) && (
             <div className="address-details">
               <div className="address-detail">
                 <span className="contact-info-icon">
