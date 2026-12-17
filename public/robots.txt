@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /enquiries
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://vasldesigner.vercel.app/sitemap.xml

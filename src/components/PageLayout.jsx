@@ -4,11 +4,15 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
 import { useAuth } from "../auth/AuthContext.jsx";
+import useResource from "../hooks/useResource.js";
+import { applyRouteSeo } from "../lib/seo.js";
 
 export default function PageLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { pushToast, dismissPushToast } = useAuth();
+  const { data: business } = useResource("/business");
+  const { data: reviews } = useResource("/reviews");
 
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
@@ -82,6 +86,10 @@ export default function PageLayout() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location.pathname]);
+
+  useEffect(() => {
+    applyRouteSeo(location.pathname, { business, reviews });
+  }, [location.pathname, business, reviews]);
 
   return (
     <>

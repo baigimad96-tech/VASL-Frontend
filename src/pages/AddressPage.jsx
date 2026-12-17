@@ -12,10 +12,10 @@ export default function AddressPage() {
   return (
     <>
       <PageIntro
-        copy="Good style is better in person. Find us, come by, and take your time."
+        copy="Good style is better in person. Visit VASL Designer Lounge in Bhopal at our Moti Masjid Chowk and Trilanga outlets."
         eyebrow="COME FIND US"
         image="/images/vasl/slides/slide-5.jpg"
-        imageAlt="VASL designer menswear collection"
+        imageAlt="Men's kurta jacket sets and designer menswear at VASL Designer Lounge Bhopal"
         title={
           <>
             We'd love
@@ -76,7 +76,7 @@ export default function AddressPage() {
         <div className="address-image">
           <img
             src="/images/vasl/slides/slide-1.jpg"
-            alt="VASL designer tuxedo collection"
+            alt="Handcrafted black tuxedo and bespoke suits at VASL Designer Lounge Bhopal"
             loading="lazy"
           />
           <span className="address-image-label">THE VASL COLLECTION</span>

@@ -26,10 +26,10 @@ export default function OutletsPage() {
   return (
     <>
       <PageIntro
-        copy="A considered edit of men's clothing, from everyday essentials to occasion-ready looks."
+        copy="A considered edit of men's designer wear in Bhopal—bespoke suits, Jodhpuri suits, bandhgalas, tuxedos, and custom sherwanis."
         eyebrow="WHAT YOU'LL FIND AT VASL"
         image="/images/vasl/slides/slide-2.jpg"
-        imageAlt="VASL menswear collection"
+        imageAlt="Luxury men's tuxedo and bespoke formal wear at VASL Designer Lounge Bhopal"
         title={
           <>
             Find your

@@ -9,7 +9,7 @@ export default function AboutPage() {
         copy="We believe what you wear should make you feel more like yourself—not less."
         eyebrow="A LITTLE ABOUT US"
         image="/images/vasl/slides/slide-4.jpg"
-        imageAlt="A man in thoughtfully chosen, modern tailoring"
+        imageAlt="Tailored bandhgala and bespoke men's designer wear at VASL Designer Lounge Bhopal"
         title={
           <>
             Made for the way
@@ -32,10 +32,10 @@ export default function AboutPage() {
             feels right.
           </p>
           <p>
-            We are a destination for men who enjoy getting dressed their own
-            way. A place to discover pieces for everyday, important occasions,
-            and all the moments in between—with the space and care to find
-            them.
+            We are a Bhopal destination for men who enjoy getting dressed their
+            own way—from bespoke suits, Jodhpuri suits, and bandhgalas to
+            tuxedos and custom wedding sherwanis, with the space and care to
+            find your fit.
           </p>
           <p>
             This is menswear with room for individuality: a considered edit, a
@@ -78,7 +78,7 @@ export default function AboutPage() {
       <section className="about-image-break">
         <img
           src="/images/vasl/slides/slide-3.jpg"
-          alt="VASL embroidered menswear collection"
+          alt="Custom embroidered wedding sherwani collection at VASL Designer Lounge Bhopal"
           loading="lazy"
         />
         <p>

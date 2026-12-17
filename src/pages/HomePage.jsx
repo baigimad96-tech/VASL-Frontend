@@ -403,7 +403,7 @@ export default function HomePage() {
       <section className="intro-section cream-section" id="introduction">
         <Reveal className="intro-image-wrap">
           <img
-            alt="Inside VASL Designer Lounge"
+            alt="Bespoke men's designer wear and sherwani collection at VASL Designer Lounge Bhopal"
             className="intro-image"
             loading="lazy"
             onError={hideBroken}
@@ -426,13 +426,14 @@ export default function HomePage() {
             <em>show up.</em>
           </h2>
           <p>
-            At VASL, a good outfit is never just an outfit. It is the ease in
-            your stride, the details you notice, and the confidence that stays
-            long after you leave the room.
+            At VASL Designer Lounge Bhopal, a good outfit is never just an
+            outfit. It is the ease in your stride, the tailored details you
+            notice, and the confidence that stays long after you leave the room.
           </p>
           <p>
-            We bring together distinctive menswear and a thoughtful experience,
-            so finding your look feels as good as wearing it.
+            We bring together bespoke suits, Jodhpuri suits, bandhgalas,
+            tuxedos, and custom sherwanis in Bhopal—with a thoughtful fitting
+            experience so finding your look feels as good as wearing it.
           </p>
           <Link className="text-link" to="/about">
             Get to know us <ArrowRight size={15} />
@@ -457,7 +458,7 @@ export default function HomePage() {
                 <Link className="category-card" to="/outlets">
                   <div className="category-circle">
                     <img
-                      alt={category.name}
+                      alt={`${category.name} — Men's Designer Wear at VASL Designer Lounge Bhopal`}
                       loading="lazy"
                       onError={hideBroken}
                       src={category.image}
