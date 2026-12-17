@@ -20,6 +20,7 @@ export default function Footer() {
           <NavLink to="/about">About us</NavLink>
           <NavLink to="/outlets">Our outlets</NavLink>
           <NavLink to="/address">Our address</NavLink>
+          <NavLink to="/reviews">Customer reviews</NavLink>
           <NavLink to="/contact">Contact us</NavLink>
         </div>
         <div className="footer-column">

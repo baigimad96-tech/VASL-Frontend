@@ -40,7 +40,7 @@ const fallbackSlides = [
   {
     id: "s1",
     image: `${IMG}/slides/slide-1.jpg`,
-    alt: "VASL Designer Lounge collection",
+    alt: "VASL Designer Lounge Bhopal — men's boutique and bespoke menswear collection",
     eyebrow: "VASL DESIGNER LOUNGE · BHOPAL",
     titleLine1: "Dress like",
     titleLine2: "you mean it.",
@@ -51,7 +51,7 @@ const fallbackSlides = [
   {
     id: "s2",
     image: `${IMG}/slides/slide-2.jpg`,
-    alt: "Suits and blazers at VASL",
+    alt: "Bespoke menswear, Jodhpuri suits, and bandhgalas at VASL Designer Lounge Bhopal",
     eyebrow: "SUITS · BLAZERS · BANDHGALAS",
     titleLine1: "Tailored for",
     titleLine2: "your big moments.",
@@ -62,7 +62,7 @@ const fallbackSlides = [
   {
     id: "s3",
     image: `${IMG}/slides/slide-3.jpg`,
-    alt: "The VASL lounge in Bhopal",
+    alt: "Designer sherwani and occasion wear at VASL Designer Lounge Bhopal",
     eyebrow: "VISIT THE LOUNGE",
     titleLine1: "Better",
     titleLine2: "in person.",
@@ -307,11 +307,19 @@ export default function HomePage() {
             <div className="hs-overlay" />
             <div className="hs-content">
               <span className="eyebrow eyebrow-light hs-in hs-d1">{slide.eyebrow}</span>
-              <h1 className="hs-in hs-d2">
-                {slide.titleLine1}
-                <br />
-                <span>{slide.titleLine2}</span>
-              </h1>
+              {i === active ? (
+                <h1 className="hs-in hs-d2">
+                  {slide.titleLine1}
+                  <br />
+                  <span>{slide.titleLine2}</span>
+                </h1>
+              ) : (
+                <h2 className="hs-in hs-d2">
+                  {slide.titleLine1}
+                  <br />
+                  <span>{slide.titleLine2}</span>
+                </h2>
+              )}
               <i className="hs-rule hs-in hs-d3" />
               <p className="hs-in hs-d3">{slide.copy}</p>
               <div className="hs-actions hs-in hs-d4">
@@ -403,7 +411,7 @@ export default function HomePage() {
       <section className="intro-section cream-section" id="introduction">
         <Reveal className="intro-image-wrap">
           <img
-            alt="Bespoke men's designer wear and sherwani collection at VASL Designer Lounge Bhopal"
+            alt="Designer sherwani and bespoke menswear collection at VASL Designer Lounge Bhopal"
             className="intro-image"
             loading="lazy"
             onError={hideBroken}
@@ -419,7 +427,7 @@ export default function HomePage() {
           </div>
         </Reveal>
         <Reveal className="intro-copy" delay={150}>
-          <span className="eyebrow">MORE THAN WHAT YOU WEAR</span>
+          <span className="eyebrow">MEN'S BOUTIQUE IN BHOPAL</span>
           <h2>
             Style is how you
             <br />
@@ -427,13 +435,14 @@ export default function HomePage() {
           </h2>
           <p>
             At VASL Designer Lounge Bhopal, a good outfit is never just an
-            outfit. It is the ease in your stride, the tailored details you
-            notice, and the confidence that stays long after you leave the room.
+            outfit. As a dedicated men's boutique in Bhopal, we focus on the
+            ease in your stride, tailored details, and confidence that stays
+            long after you leave the room.
           </p>
           <p>
-            We bring together bespoke suits, Jodhpuri suits, bandhgalas,
-            tuxedos, and custom sherwanis in Bhopal—with a thoughtful fitting
-            experience so finding your look feels as good as wearing it.
+            Explore bespoke menswear in Bhopal—from designer sherwanis and
+            Jodhpuri suits to structured bandhgalas and tuxedos—crafted for
+            weddings, receptions, and memorable evenings.
           </p>
           <Link className="text-link" to="/about">
             Get to know us <ArrowRight size={15} />
@@ -446,7 +455,7 @@ export default function HomePage() {
         <section className="home-categories dark-section">
           <Reveal>
             <SectionHeading
-              copy="From everyday kurtas to wedding-day sherwanis."
+              copy="Men's designer wear in Bhopal—from bespoke Jodhpuri suits to designer sherwanis."
               eyebrow="SHOP BY STYLE"
               light
               title="Every occasion, covered."

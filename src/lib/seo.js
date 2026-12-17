@@ -4,13 +4,29 @@ const LOGO_URL = `${SITE_URL}/assets/vasl-logo.png`;
 
 const BASE_KEYWORDS = [
   "VASL Designer Lounge Bhopal",
+  "Men's Boutique Bhopal",
   "Men's Designer Wear Bhopal",
-  "Bespoke Suits Bhopal",
-  "Jodhpuri Suits Bhopal",
+  "Bespoke Menswear Bhopal",
+  "Designer Sherwani Bhopal",
+  "Jodhpuri Suit Bhopal",
   "Bandhgala Bhopal",
   "Tuxedo Bhopal",
-  "Custom Sherwani Bhopal",
 ].join(", ");
+
+const VERIFIED_BRANCHES = [
+  {
+    id: "moti-masjid",
+    name: "Moti Masjid Branch",
+    address: "Moti Masjid Chowk, Bhopal, Madhya Pradesh",
+    mapsUrl: "https://share.google/IeDCSWaLa4T9Slfan",
+  },
+  {
+    id: "trilanga",
+    name: "Trilanga Branch",
+    address: "Trilanga, Bhopal, Madhya Pradesh",
+    mapsUrl: "https://share.google/f87Cg4S40WC0LYguz",
+  },
+];
 
 const SCHEMA_DAYS = {
   monday: "Monday",
@@ -24,28 +40,28 @@ const SCHEMA_DAYS = {
 
 const ROUTE_SEO = {
   "/": {
-    title: "VASL Designer Lounge Bhopal | Premium Men's Designer Wear",
+    title: "VASL Designer Lounge Bhopal | Men's Boutique & Bespoke Menswear",
     description:
-      "Explore VASL Designer Lounge in Bhopal for premium men's designer wear—bespoke suits, Jodhpuri suits, bandhgalas, tuxedos, and custom sherwanis at Moti Masjid & Trilanga.",
+      "Visit VASL Designer Lounge Bhopal, a premier men's boutique for bespoke menswear, designer sherwanis, Jodhpuri suits, bandhgalas & tuxedos in Bhopal.",
     keywords: BASE_KEYWORDS,
     image: `${SITE_URL}/images/vasl/slides/slide-1.jpg`,
-    imageAlt: "VASL Designer Lounge Bhopal — Premium Men's Designer Wear",
+    imageAlt: "VASL Designer Lounge Bhopal — Men's Boutique and Bespoke Menswear",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   },
   "/outlets": {
-    title: "Collections & Outlets | Bespoke Suits, Jodhpuri, Sherwani & Tuxedos in Bhopal | VASL",
+    title: "Men's Designer Wear Bhopal | Designer Sherwani & Jodhpuri Suit | VASL",
     description:
-      "Browse VASL Designer Lounge collections in Bhopal—bespoke suits, Jodhpuri suits, bandhgalas, tuxedos, kurta jacket sets, and custom wedding sherwanis.",
+      "Browse VASL Designer Lounge Bhopal collections—bespoke menswear, designer sherwanis, Jodhpuri suits, bandhgalas, tuxedos, and kurta jacket sets.",
     keywords: `${BASE_KEYWORDS}, Men's Wedding Wear Bhopal`,
     image: `${SITE_URL}/images/vasl/slides/slide-2.jpg`,
-    imageAlt: "Tuxedos, Jodhpuri suits, and sherwanis at VASL Designer Lounge Bhopal",
+    imageAlt: "Designer sherwani, Jodhpuri suit, and bespoke menswear at VASL Bhopal",
     breadcrumb: "Outlets & Collections",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   },
   "/about": {
-    title: "About VASL Designer Lounge Bhopal | Premium Men's Designer Wear",
+    title: "About VASL Designer Lounge Bhopal | Men's Boutique & Bespoke Menswear",
     description:
-      "Discover the story behind VASL Designer Lounge Bhopal—thoughtful men's designer wear, bespoke suits, bandhgalas, and custom sherwanis crafted for memorable occasions.",
+      "Learn about VASL Designer Lounge Bhopal—our men's boutique crafting bespoke menswear, designer sherwanis, and Jodhpuri suits for weddings and occasions.",
     keywords: BASE_KEYWORDS,
     image: `${SITE_URL}/images/vasl/slides/slide-4.jpg`,
     imageAlt: "Tailored bandhgala and bespoke menswear at VASL Designer Lounge Bhopal",
@@ -53,9 +69,9 @@ const ROUTE_SEO = {
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   },
   "/address": {
-    title: "Store Locations & Timings in Bhopal | Moti Masjid & Trilanga | VASL",
+    title: "VASL Designer Lounge Bhopal Locations | Moti Masjid & Trilanga Branches",
     description:
-      "Visit VASL Designer Lounge in Bhopal at our Moti Masjid Chowk and Trilanga branches. View store directions, opening hours, and closed days.",
+      "Visit VASL Designer Lounge in Bhopal at Moti Masjid Chowk and Trilanga. Check store directions, opening hours, and closed days for both branches.",
     keywords: `${BASE_KEYWORDS}, VASL Moti Masjid Bhopal, VASL Trilanga Bhopal`,
     image: `${SITE_URL}/images/vasl/slides/slide-5.jpg`,
     imageAlt: "VASL Designer Lounge Bhopal store locations and menswear showcase",
@@ -63,9 +79,9 @@ const ROUTE_SEO = {
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   },
   "/contact": {
-    title: "Contact VASL Designer Lounge Bhopal | Men's Designer Wear Enquiry",
+    title: "Contact VASL Designer Lounge Bhopal | Men's Boutique Enquiry",
     description:
-      "Get in touch with VASL Designer Lounge Bhopal for bespoke suits, Jodhpuri suits, bandhgalas, tuxedos, custom sherwanis, or store visit enquiries.",
+      "Contact VASL Designer Lounge Bhopal for bespoke menswear, designer sherwanis, Jodhpuri suits, or store visit enquiries at Moti Masjid & Trilanga.",
     keywords: BASE_KEYWORDS,
     image: `${SITE_URL}/images/vasl/slides/slide-1.jpg`,
     imageAlt: "Contact VASL Designer Lounge Bhopal",
@@ -75,7 +91,7 @@ const ROUTE_SEO = {
   "/reviews": {
     title: "Customer Reviews | VASL Designer Lounge Bhopal",
     description:
-      "Read verified guest reviews for VASL Designer Lounge in Bhopal—rated for bespoke suits, Jodhpuri suits, tuxedos, custom sherwanis, and attentive service.",
+      "Read verified customer reviews for VASL Designer Lounge Bhopal—trusted for bespoke menswear, designer sherwanis, Jodhpuri suits, and attentive fitting.",
     keywords: `${BASE_KEYWORDS}, VASL Designer Lounge Reviews`,
     image: `${SITE_URL}/images/vasl/slides/slide-3.jpg`,
     imageAlt: "Customer reviews for VASL Designer Lounge Bhopal",
@@ -85,7 +101,7 @@ const ROUTE_SEO = {
   "/instagram": {
     title: "Instagram Lookbook | VASL Designer Lounge Bhopal",
     description:
-      "Explore recent bespoke suits, bandhgalas, tuxedos, and custom sherwani looks from VASL Designer Lounge Bhopal on Instagram.",
+      "Explore recent bespoke menswear, designer sherwani, and Jodhpuri suit looks from VASL Designer Lounge Bhopal on Instagram.",
     keywords: `${BASE_KEYWORDS}, @vasldesignerlounge`,
     image: `${SITE_URL}/images/vasl/slides/slide-2.jpg`,
     imageAlt: "VASL Designer Lounge Bhopal Instagram lookbook",
@@ -172,22 +188,26 @@ function buildStructuredData(pathname, meta, business, reviews) {
       "https://www.facebook.com/p/VASL-Designer-Lounge-100083498259214/",
   ].filter(Boolean);
 
-  const branches = Array.isArray(business?.branches) ? business.branches : [];
+  const branches =
+    Array.isArray(business?.branches) && business.branches.length
+      ? business.branches
+      : VERIFIED_BRANCHES;
   const primaryAddress =
     branches[0]?.address ||
     business?.address ||
     "Moti Masjid Chowk, Bhopal, Madhya Pradesh";
+  const telephone = business?.phone || "+91 80851 03128";
 
   const localBusiness = {
     "@type": ["ClothingStore", "LocalBusiness"],
     "@id": `${SITE_URL}/#localbusiness`,
     name: business?.name || "VASL Designer Lounge",
     description:
-      "Premium men's designer wear boutique in Bhopal featuring bespoke suits, Jodhpuri suits, bandhgalas, tuxedos, and custom sherwanis.",
+      "Men's designer wear boutique in Bhopal offering bespoke menswear, designer sherwanis, Jodhpuri suits, bandhgalas, and tuxedos across Moti Masjid Chowk and Trilanga.",
     url: `${SITE_URL}/`,
     image: DEFAULT_IMAGE,
     logo: LOGO_URL,
-    telephone: business?.phone || "+91 80851 03128",
+    telephone,
     hasMap: business?.mapsUrl || "https://share.google/IeDCSWaLa4T9Slfan",
     address: {
       "@type": "PostalAddress",
@@ -205,19 +225,14 @@ function buildStructuredData(pathname, meta, business, reviews) {
       "@type": "City",
       name: "Bhopal",
     },
-    sameAs,
-  };
-
-  if (business?.email) {
-    localBusiness.email = business.email;
-  }
-
-  if (branches.length) {
-    localBusiness.department = branches.map((branch) => {
+    department: branches.map((branch) => {
       const hours = toOpeningHoursSpecification(branch);
       return {
         "@type": "ClothingStore",
-        name: branch.name,
+        name: branch.name.startsWith("VASL")
+          ? branch.name
+          : `VASL Designer Lounge — ${branch.name}`,
+        telephone,
         ...(branch.mapsUrl ? { hasMap: branch.mapsUrl } : {}),
         address: {
           "@type": "PostalAddress",
@@ -228,11 +243,17 @@ function buildStructuredData(pathname, meta, business, reviews) {
         },
         ...(hours ? { openingHoursSpecification: [hours] } : {}),
       };
-    });
-    const primaryHours = toOpeningHoursSpecification(branches[0]);
-    if (primaryHours) {
-      localBusiness.openingHoursSpecification = [primaryHours];
-    }
+    }),
+    sameAs,
+  };
+
+  if (business?.email) {
+    localBusiness.email = business.email;
+  }
+
+  const primaryHours = toOpeningHoursSpecification(branches[0]);
+  if (primaryHours) {
+    localBusiness.openingHoursSpecification = [primaryHours];
   }
 
   const approvedReviews = Array.isArray(reviews)
@@ -257,6 +278,13 @@ function buildStructuredData(pathname, meta, business, reviews) {
       name: business?.name || "VASL Designer Lounge",
       url: `${SITE_URL}/`,
       logo: LOGO_URL,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone,
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["en", "hi"],
+      },
       sameAs,
     },
     {
@@ -296,7 +324,9 @@ function buildStructuredData(pathname, meta, business, reviews) {
 }
 
 export function applyRouteSeo(pathname, { business, reviews } = {}) {
-  const normalizedPath = pathname === "/collections" ? "/outlets" : pathname;
+  const trimmedPath =
+    pathname && pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname || "/";
+  const normalizedPath = trimmedPath === "/collections" ? "/outlets" : trimmedPath;
   const meta = ROUTE_SEO[normalizedPath] || {
     title: "Page Not Found | VASL Designer Lounge Bhopal",
     description: "The requested page could not be found on VASL Designer Lounge.",
@@ -307,7 +337,7 @@ export function applyRouteSeo(pathname, { business, reviews } = {}) {
   const canonicalUrl = `${SITE_URL}${normalizedPath === "/" ? "/" : normalizedPath}`;
   const ogImage = meta.image || DEFAULT_IMAGE;
   const ogImageAlt =
-    meta.imageAlt || "VASL Designer Lounge Bhopal — Premium Men's Designer Wear";
+    meta.imageAlt || "VASL Designer Lounge Bhopal — Men's Boutique and Bespoke Menswear";
 
   document.title = meta.title;
   upsertMeta('meta[name="description"]', "name", "description", meta.description);
