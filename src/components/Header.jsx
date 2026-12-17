@@ -1,6 +1,6 @@
 import React from "react";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Bell, Menu, X } from "lucide-react";
+import { ArrowUpRight, Bell, Menu, User, X } from "lucide-react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
 
@@ -23,6 +23,12 @@ export default function Header() {
     signOut,
     unreadCount,
   } = useAuth();
+  const userDisplayName = user
+    ? user.name ||
+      [user.first_name, user.last_name].filter(Boolean).join(" ") ||
+      user.email ||
+      "Account"
+    : "";
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
@@ -67,13 +73,33 @@ export default function Header() {
         </NavLink>
         <div className="header-controls">
           {user ? (
-            <button
-              className="nav-auth-quick"
-              onClick={handleSignOut}
-              type="button"
-            >
-              Log out
-            </button>
+            <>
+              <span className="nav-user-chip" title={userDisplayName}>
+                <User aria-hidden="true" size={13} />
+                <span>{userDisplayName}</span>
+              </span>
+              <NavLink
+                aria-label={user.is_staff ? "Enquiries" : "My enquiries"}
+                className="nav-enquiries-quick"
+                onClick={() => setMenuOpen(false)}
+                title={notificationError || (user.is_staff ? "Enquiries" : "My enquiries")}
+                to="/enquiries"
+              >
+                <Bell aria-hidden="true" size={18} />
+                {unreadCount > 0 && (
+                  <span aria-label={`${unreadCount} unread`} className="nav-notification-badge">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+              </NavLink>
+              <button
+                className="nav-auth-quick"
+                onClick={handleSignOut}
+                type="button"
+              >
+                Log out
+              </button>
+            </>
           ) : (
             <NavLink
               className="nav-auth-quick"
@@ -106,6 +132,31 @@ export default function Header() {
           className={`main-nav${menuOpen ? " is-open" : ""}`}
           id="site-navigation"
         >
+          <div className="nav-drawer-header">
+            <NavLink
+              className="nav-drawer-brand"
+              onClick={() => setMenuOpen(false)}
+              to="/"
+            >
+              <img
+                alt="VASL Designer Lounge"
+                className="nav-drawer-logo"
+                src="/assets/vasl-logo.png"
+              />
+              <span className="nav-drawer-brand-name">
+                VASL <span>DESIGNER LOUNGE</span>
+              </span>
+            </NavLink>
+            {user && (
+              <div className="nav-drawer-user">
+                <User aria-hidden="true" size={14} />
+                <div className="nav-drawer-user-copy">
+                  <strong>{userDisplayName}</strong>
+                  {user.email && user.email !== userDisplayName && <span>{user.email}</span>}
+                </div>
+              </div>
+            )}
+          </div>
           {links.map((link) => (
             <NavLink
               end={link.to === "/"}
@@ -148,9 +199,15 @@ export default function Header() {
             </>
           )}
           {user && (
-            <button className="nav-auth-button" onClick={handleSignOut} type="button">
-              Log out
-            </button>
+            <>
+              <span className="nav-user-desktop" title={userDisplayName}>
+                <User aria-hidden="true" size={14} />
+                <span>{userDisplayName}</span>
+              </span>
+              <button className="nav-auth-button" onClick={handleSignOut} type="button">
+                Log out
+              </button>
+            </>
           )}
           <NavLink
             className="nav-cta"
