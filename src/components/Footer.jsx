@@ -87,6 +87,39 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} VASL Designer Lounge</span>
+        <span>
+          Developed by{" "}
+          <a
+            href="https://portfolio-imad-roan.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "var(--gold, #e0d3bd)";
+              e.currentTarget.style.color = "var(--dark, #141412)";
+              e.currentTarget.style.borderColor = "var(--gold, #e0d3bd)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "rgba(224, 211, 189, 0.12)";
+              e.currentTarget.style.color = "var(--gold, #e0d3bd)";
+              e.currentTarget.style.borderColor = "rgba(224, 211, 189, 0.35)";
+            }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "4px",
+              padding: "2px 10px",
+              borderRadius: "999px",
+              background: "rgba(224, 211, 189, 0.12)",
+              border: "1px solid rgba(224, 211, 189, 0.35)",
+              color: "var(--gold, #e0d3bd)",
+              fontWeight: 600,
+              textDecoration: "none",
+              transition: "all 0.2s ease",
+            }}
+          >
+            Imad Baig <ArrowUpRight size={12} />
+          </a>
+        </span>
         <span>Wear your presence.</span>
       </div>
     </footer>
