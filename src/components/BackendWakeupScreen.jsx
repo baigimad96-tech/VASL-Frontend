@@ -65,7 +65,7 @@ export default function BackendWakeupScreen() {
         <div aria-hidden="true" className="vasl-wakeup-spinner" />
         <p className="vasl-wakeup-status">Waking up the lounge…</p>
         <p className="vasl-wakeup-hint">
-          Our server is starting up. Checking every 5 seconds and will open automatically.
+         We're getting things ready for you. Your VASL experience will be available shortly.
         </p>
       </div>
     </div>
