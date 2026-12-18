@@ -1,0 +1,70 @@
+.vasl-wakeup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 35%, #1e1d1a 0%, var(--dark, #141412) 70%);
+  color: var(--cream, #f5f2eb);
+  font-family: "DM Sans", sans-serif;
+}
+
+.vasl-wakeup-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 40px 28px;
+  border: 1px solid rgba(224, 211, 189, 0.22);
+  background: rgba(20, 20, 18, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.vasl-wakeup-brand {
+  margin: 0 0 8px;
+  font-family: var(--serif, "Playfair Display", Georgia, serif);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--gold, #e0d3bd);
+}
+
+.vasl-wakeup-subtitle {
+  margin: 0 0 28px;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 235, 0.68);
+}
+
+.vasl-wakeup-spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 22px;
+  border: 2px solid rgba(224, 211, 189, 0.2);
+  border-top-color: var(--gold, #e0d3bd);
+  border-radius: 50%;
+  animation: vasl-wakeup-spin 1s linear infinite;
+}
+
+.vasl-wakeup-status {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cream, #f5f2eb);
+}
+
+.vasl-wakeup-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(245, 242, 235, 0.65);
+}
+
+@keyframes vasl-wakeup-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

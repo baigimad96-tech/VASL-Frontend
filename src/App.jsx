@@ -2,6 +2,7 @@ import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import CursorGlitter from "./components/CursorGlitter.jsx";
+import BackendWakeupScreen from "./components/BackendWakeupScreen.jsx";
 import PageLayout from "./components/PageLayout.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
@@ -37,6 +38,7 @@ function AdminRoute() {
 export default function App() {
   return (
     <>
+      <BackendWakeupScreen />
       <CursorGlitter />
       <Routes>
         <Route element={<PageLayout />}>
