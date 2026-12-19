@@ -3,26 +3,67 @@
   inset: 0;
   z-index: 9999;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 24px;
-  background: radial-gradient(circle at 50% 35%, #1e1d1a 0%, var(--dark, #141412) 70%);
+  padding: 32px 24px 48px;
+  background: var(--dark, #141412);
   color: var(--cream, #f5f2eb);
   font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.vasl-wakeup-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.vasl-wakeup-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.1s ease-in-out, transform 5s ease-out;
+}
+
+.vasl-wakeup-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vasl-wakeup-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.vasl-wakeup-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 14, 12, 0.92) 0%,
+    rgba(14, 14, 12, 0.55) 45%,
+    rgba(14, 14, 12, 0.35) 100%
+  );
 }
 
 .vasl-wakeup-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   text-align: center;
-  padding: 40px 28px;
-  border: 1px solid rgba(224, 211, 189, 0.22);
-  background: rgba(20, 20, 18, 0.85);
-  backdrop-filter: blur(8px);
+  padding: 28px 28px 24px;
+  border: 1px solid rgba(224, 211, 189, 0.24);
+  background: rgba(20, 20, 18, 0.72);
+  backdrop-filter: blur(12px);
 }
 
 .vasl-wakeup-brand {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--serif, "Playfair Display", Georgia, serif);
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 500;
@@ -32,35 +73,66 @@
 }
 
 .vasl-wakeup-subtitle {
-  margin: 0 0 28px;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(245, 242, 235, 0.68);
+  color: rgba(245, 242, 235, 0.72);
+}
+
+.vasl-wakeup-caption {
+  margin: 0 0 18px;
+  font-family: var(--serif, "Playfair Display", Georgia, serif);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: rgba(224, 211, 189, 0.9);
+}
+
+.vasl-wakeup-loader-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
 .vasl-wakeup-spinner {
-  width: 36px;
-  height: 36px;
-  margin: 0 auto 22px;
-  border: 2px solid rgba(224, 211, 189, 0.2);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(224, 211, 189, 0.25);
   border-top-color: var(--gold, #e0d3bd);
   border-radius: 50%;
-  animation: vasl-wakeup-spin 1s linear infinite;
+  animation: vasl-wakeup-spin 0.9s linear infinite;
 }
 
 .vasl-wakeup-status {
-  margin: 0 0 8px;
-  font-size: 0.95rem;
-  font-weight: 500;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   color: var(--cream, #f5f2eb);
 }
 
-.vasl-wakeup-hint {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: rgba(245, 242, 235, 0.65);
+.vasl-wakeup-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vasl-wakeup-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(224, 211, 189, 0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.vasl-wakeup-dot.is-active {
+  background: var(--gold, #e0d3bd);
+  transform: scale(1.25);
 }
 
 @keyframes vasl-wakeup-spin {
