@@ -613,7 +613,7 @@ export default function HomePage() {
                     </span>
                   ))
                 ) : (
-                  <span>Branch hours not set</span>
+                  <span></span>
                 )}
               </div>
             </li>
