@@ -342,7 +342,7 @@ export default function HomePage() {
           >
             {activeBranch
               ? `${activeBranch.name} · ${formatBranchHours(activeBranch)}`
-              : "Branch hours not set"}
+              : ""}
           </span>
           {branches.length > 0 && (
             <em>{branches.length} {branches.length === 1 ? "location" : "locations"} · Bhopal</em>
